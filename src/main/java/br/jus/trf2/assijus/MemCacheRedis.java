@@ -1,4 +1,4 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPool;
@@ -37,31 +37,31 @@ public class MemCacheRedis implements IMemCache {
 
 	public static int getDatabase() {
 		return Integer.parseInt(SwaggerUtils.getProperty(
-				"assijus.redis.database", "10"));
+				"enfassigner.redis.database", "10"));
 	}
 
 	public static String getPassword() {
-		return SwaggerUtils.getProperty("assijus.redis.password", null);
+		return SwaggerUtils.getProperty("enfassigner.redis.password", null);
 	}
 
 	public static int getSlavePort() {
 		return Integer.parseInt(SwaggerUtils.getProperty(
-				"assijus.redis.slave.port", "0"));
+				"enfassigner.redis.slave.port", "0"));
 	}
 
 	public static String getSlaveHost() {
-		return SwaggerUtils.getProperty("assijus.redis.slave.host",
+		return SwaggerUtils.getProperty("enfassigner.redis.slave.host",
 				null);
 	}
 
 	public static String getMasterHost() {
-		return SwaggerUtils.getProperty("assijus.redis.master.host",
+		return SwaggerUtils.getProperty("enfassigner.redis.master.host",
 				"localhost");
 	}
 
 	public static int getMasterPort() {
 		return Integer.parseInt(SwaggerUtils.getProperty(
-				"assijus.redis.master.port", "6379"));
+				"enfassigner.redis.master.port", "6379"));
 	}
 
 	@Override

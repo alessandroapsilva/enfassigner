@@ -18,7 +18,7 @@ app.config([ '$routeProvider', '$locationProvider', function($routeProvider, $lo
 } ]);
 
 app.controller('routerCtrl', function($scope, $http, $window, $q, $location) {
-	$scope.assijusexe = "assijus-v0-9-3.exe";
+	$scope.enfassignerexe = "enfassigner-v0-9-3.exe";
 
 	$scope.parseLocation = function(location) {
 		var pairs = location.substring(1).split("&");
@@ -71,17 +71,17 @@ app.controller('routerCtrl', function($scope, $http, $window, $q, $location) {
 });
 
 app.controller('ctrl2', function($scope, $http, $interval, $window) {
-	$scope.versionAssijus = "1.2.9.0";
-	$scope.versionAssijusChromeExtension = document.getElementById("chrome-extension-active").value;
-	$scope.versionAssijusNativeClient = document.getElementById("native-client-active").value;
-	if ($scope.versionAssijusChromeExtension != "0" && $scope.versionAssijusNativeClient == "0") {
+	$scope.versionEnfas Sem Papel = "1.2.9.0";
+	$scope.versionEnfas Sem PapelChromeExtension = document.getElementById("chrome-extension-active").value;
+	$scope.versionEnfas Sem PapelNativeClient = document.getElementById("native-client-active").value;
+	if ($scope.versionEnfas Sem PapelChromeExtension != "0" && $scope.versionEnfas Sem PapelNativeClient == "0") {
 		$scope.myhttp({
 			url : $scope.urlBluCRESTSigner + '/test',
 			method : "GET"
 		}).then(function successCallback(response) {
-			$scope.versionAssijusNativeClient = response.data.version;
+			$scope.versionEnfas Sem PapelNativeClient = response.data.version;
 		}, function errorCallback(response) {
-			$scope.versionAssijusNativeClient = "-";
+			$scope.versionEnfas Sem PapelNativeClient = "-";
 		});
 	}
 });
@@ -108,7 +108,7 @@ app.controller('ctrl', function($scope, $http, $interval, $window, $location, $f
 		$scope.endpoint.callback = $scope.$parent.querystring.endpointcallback;
 		$scope.endpoint.autostart = $scope.$parent.querystring.endpointautostart == "true";
 	}
-	$scope.urlBaseAPI = "/assijus/api/v1";
+	$scope.urlBaseAPI = "/enfassigner/api/v1";
 
 	$scope.showPIN = false;
 
@@ -120,7 +120,7 @@ app.controller('ctrl', function($scope, $http, $interval, $window, $location, $f
 	$scope.checkall = true;
 
 	$scope.errorDetails = {};
-	$scope.errorMsgMissingSigner = "Assijus.exe não encontrado.";
+	$scope.errorMsgMissingSigner = "Enfas Sem Papel.exe não encontrado.";
 	$scope.errorMsgMissingCertificate = "Nenhum certificado encontrado.";
 
 	$scope.clearError = function(codigo) {
@@ -954,13 +954,13 @@ app.controller('ctrl', function($scope, $http, $interval, $window, $location, $f
 
 	// 2 steps
 	$scope.testarSigner = function(progress) {
-		progress.step("Testando Assijus.exe");
+		progress.step("Testando Enfas Sem Papel.exe");
 		$scope.myhttp({
 			// url : '/api/bluc-rest-signer/test.json',
 			url : $scope.urlBluCRESTSigner + '/test',
 			method : "GET"
 		}).then(function successCallback(response) {
-			progress.step("Assijus.exe está ativo.");
+			progress.step("Enfas Sem Papel.exe está ativo.");
 			if (response.data.status == "OK") {
 				$scope.p11 = response.data.provider.indexOf("PKCS#11") !== -1;
 				document.getElementById("native-client-active").value = response.data.version;

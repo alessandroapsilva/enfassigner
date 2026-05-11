@@ -1,4 +1,4 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -32,7 +32,7 @@ public class Utils {
 	}
 
 	public static String[] getSystems() {
-		String systems = SwaggerUtils.getProperty("assijus.systems", null);
+		String systems = SwaggerUtils.getProperty("enfassigner.systems", null);
 		if (systems == null)
 			return null;
 		return systems.split(",");

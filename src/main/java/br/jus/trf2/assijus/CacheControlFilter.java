@@ -1,4 +1,4 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.io.IOException;
 import java.util.Date;

@@ -1,10 +1,10 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.util.Date;
 
-import br.jus.trf2.assijus.IAssijus.ITokenPost;
-import br.jus.trf2.assijus.IAssijus.TokenPostRequest;
-import br.jus.trf2.assijus.IAssijus.TokenPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ITokenPost;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.TokenPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.TokenPostResponse;
 
 public class TokenPost implements ITokenPost {
 

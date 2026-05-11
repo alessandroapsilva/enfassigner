@@ -1,15 +1,15 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.util.ArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import br.jus.trf2.assijus.IAssijus.ISavePost;
-import br.jus.trf2.assijus.IAssijus.SavePostRequest;
-import br.jus.trf2.assijus.IAssijus.SavePostResponse;
-import br.jus.trf2.assijus.IAssijus.Warning;
-import br.jus.trf2.assijus.system.api.IAssijusSystem;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ISavePost;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.SavePostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.SavePostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.Warning;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem;
 
 import com.crivano.blucservice.api.IBlueCrystal;
 import com.crivano.swaggerservlet.SwaggerCall;
@@ -86,7 +86,7 @@ public class SavePost implements ISavePost {
 				IBlueCrystal.ValidatePostResponse.class);
 
 		// Store the signature
-		IAssijusSystem.DocIdSignPutRequest q4 = new IAssijusSystem.DocIdSignPutRequest();
+		IEnfas Sem PapelSystem.DocIdSignPutRequest q4 = new IEnfas Sem PapelSystem.DocIdSignPutRequest();
 		q4.envelope = SwaggerUtils.base64Decode(envelope);
 		q4.time = SwaggerUtils.parse(time);
 		q4.name = name;
@@ -94,12 +94,12 @@ public class SavePost implements ISavePost {
 		q4.sha1 = SwaggerUtils.base64Decode(sha1);
 		q4.extra = extra;
 		String urlSave = Utils.getUrl(system) + "/doc/" + id + "/sign";
-		IAssijusSystem.DocIdSignPutResponse s4 = SwaggerCall.call(
+		IEnfas Sem PapelSystem.DocIdSignPutResponse s4 = SwaggerCall.call(
 				"system-save", password, "PUT", urlSave, q4,
-				IAssijusSystem.DocIdSignPutResponse.class);
+				IEnfas Sem PapelSystem.DocIdSignPutResponse.class);
 
 		// Produce response
-		resp.warning = new ArrayList<IAssijus.Warning>();
+		resp.warning = new ArrayList<IEnfas Sem Papel.Warning>();
 		if (s4.warning != null) {
 			for (int i = 0; i < s4.warning.size(); i++) {
 				Warning warning = new Warning();

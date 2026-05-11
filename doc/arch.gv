@@ -1,16 +1,16 @@
 //Este arquivo é um .DOT utilizado com graph viz (http://www.webgraphviz.com/)
-digraph assijus {
-  "assijus" -> "blucservice"
-  "assijus" -> "apolo-signer" 
-  "assijus" -> "sigadoc-signer"
-  "assijus" -> "textoweb-signer"
-  "assijus" -> "tnu-signer"
-  "assijus" -> "CDN"
+digraph enfassigner {
+  "enfassigner" -> "blucservice"
+  "enfassigner" -> "apolo-signer" 
+  "enfassigner" -> "sigadoc-signer"
+  "enfassigner" -> "textoweb-signer"
+  "enfassigner" -> "tnu-signer"
+  "enfassigner" -> "CDN"
 
-  "assijus-site" -> assijus
+  "enfassigner-site" -> enfassigner
 
-  "assijus-site" -> "assijus.exe"
-  "assijus.exe" -> "assijus"
+  "enfassigner-site" -> "enfassigner.exe"
+  "enfassigner.exe" -> "enfassigner"
 
   "apolo-signer" -> "WebDocumentos"
   "apolo-signer" -> "apolo"
@@ -28,11 +28,11 @@ digraph assijus {
   subgraph cluster_cliente{
      label = "Cliente"
      style = "dashed";
-     "assijus.exe"[shape=box3d, color=red]
+     "enfassigner.exe"[shape=box3d, color=red]
 
      subgraph cluster_navegador{
         label = "Navegador"
-        "assijus-site"
+        "enfassigner-site"
 
      }
 
@@ -42,7 +42,7 @@ digraph assijus {
   subgraph cluster_servidor{
      style = "dashed";
      label = "Servidor de Aplicação"
-     "assijus"[shape=box3d, color=blue]
+     "enfassigner"[shape=box3d, color=blue]
      "blucservice"
      "apolo-signer"
      "sigadoc-signer"

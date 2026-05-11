@@ -1,11 +1,11 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.util.Date;
 
-import br.jus.trf2.assijus.IAssijus.IVerifyPost;
-import br.jus.trf2.assijus.IAssijus.VerifyPostRequest;
-import br.jus.trf2.assijus.IAssijus.VerifyPostResponse;
-import br.jus.trf2.assijus.system.api.IAssijusSystem;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.IVerifyPost;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.VerifyPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.VerifyPostResponse;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem;
 
 import com.crivano.blucservice.api.IBlueCrystal;
 import com.crivano.swaggerservlet.SwaggerCall;
@@ -19,19 +19,19 @@ public class VerifyPost implements IVerifyPost {
 		String urlHash = Utils.getUrl(req.system) + "/doc/" + req.id + "/hash";
 
 		// Call document repository hash webservice
-		IAssijusSystem.DocIdHashGetRequest systemreq = new IAssijusSystem.DocIdHashGetRequest();
-		IAssijusSystem.DocIdHashGetResponse systemresp = SwaggerCall.call(
+		IEnfas Sem PapelSystem.DocIdHashGetRequest systemreq = new IEnfas Sem PapelSystem.DocIdHashGetRequest();
+		IEnfas Sem PapelSystem.DocIdHashGetResponse systemresp = SwaggerCall.call(
 				"system-hash", Utils.getPassword(req.system), "GET", urlHash,
-				systemreq, IAssijusSystem.DocIdHashGetResponse.class);
+				systemreq, IEnfas Sem PapelSystem.DocIdHashGetResponse.class);
 
 		String urlSignature = Utils.getUrl(req.system) + "/sign/" + req.ref;
 
 		// Call document repository hash webservice
-		IAssijusSystem.SignRefGetRequest systemsignreq = new IAssijusSystem.SignRefGetRequest();
-		IAssijusSystem.SignRefGetResponse systemsignresp = SwaggerCall.call(
+		IEnfas Sem PapelSystem.SignRefGetRequest systemsignreq = new IEnfas Sem PapelSystem.SignRefGetRequest();
+		IEnfas Sem PapelSystem.SignRefGetResponse systemsignresp = SwaggerCall.call(
 				"system-signature", Utils.getPassword(req.system), "GET",
 				urlSignature, systemreq,
-				IAssijusSystem.SignRefGetResponse.class);
+				IEnfas Sem PapelSystem.SignRefGetResponse.class);
 
 		// Parse request
 		String envelope = SwaggerUtils.base64Encode(systemsignresp.envelope);

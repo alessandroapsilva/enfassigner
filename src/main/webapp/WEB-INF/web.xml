@@ -7,7 +7,7 @@ http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
 
 	<filter>
 		<filter-name>CacheControlFilter</filter-name>
-		<filter-class>br.jus.trf2.assijus.CacheControlFilter</filter-class>
+		<filter-class>br.jus.trf2.enfassigner.CacheControlFilter</filter-class>
 	</filter>
 	<filter-mapping>
 		<filter-name>CacheControlFilter</filter-name>
@@ -17,11 +17,11 @@ http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
 	</filter-mapping>
 
 	<servlet>
-		<servlet-name>AssijusServlet</servlet-name>
-		<servlet-class>br.jus.trf2.assijus.AssijusServlet</servlet-class>
+		<servlet-name>Enfas Sem PapelServlet</servlet-name>
+		<servlet-class>br.jus.trf2.enfassigner.Enfas Sem PapelServlet</servlet-class>
 	</servlet>
 	<servlet-mapping>
-		<servlet-name>AssijusServlet</servlet-name>
+		<servlet-name>Enfas Sem PapelServlet</servlet-name>
 		<url-pattern>/api/v1/*</url-pattern>
 	</servlet-mapping>
 

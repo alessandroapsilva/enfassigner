@@ -1,11 +1,11 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.util.Date;
 
-import br.jus.trf2.assijus.IAssijus.HashPostRequest;
-import br.jus.trf2.assijus.IAssijus.HashPostResponse;
-import br.jus.trf2.assijus.IAssijus.IHashPost;
-import br.jus.trf2.assijus.system.api.IAssijusSystem;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.HashPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.HashPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.IHashPost;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem;
 
 import com.crivano.blucservice.api.IBlueCrystal;
 import com.crivano.swaggerservlet.PresentableException;
@@ -28,10 +28,10 @@ public class HashPost implements IHashPost {
 		String time = Utils.format(new Date());
 
 		// Call document repository hash webservice
-		IAssijusSystem.DocIdHashGetRequest systemreq = new IAssijusSystem.DocIdHashGetRequest();
+		IEnfas Sem PapelSystem.DocIdHashGetRequest systemreq = new IEnfas Sem PapelSystem.DocIdHashGetRequest();
 		systemreq.cpf = cpf;
-		IAssijusSystem.DocIdHashGetResponse systemresp = SwaggerCall.call("system-hash", password, "GET", urlHash,
-				systemreq, IAssijusSystem.DocIdHashGetResponse.class);
+		IEnfas Sem PapelSystem.DocIdHashGetResponse systemresp = SwaggerCall.call("system-hash", password, "GET", urlHash,
+				systemreq, IEnfas Sem PapelSystem.DocIdHashGetResponse.class);
 
 		// Produce response
 

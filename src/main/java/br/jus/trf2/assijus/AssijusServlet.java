@@ -1,4 +1,4 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,9 +15,9 @@ import com.crivano.swaggerservlet.SwaggerUtils;
 import com.crivano.swaggerservlet.dependency.SwaggerServletDependency;
 import com.crivano.swaggerservlet.dependency.TestableDependency;
 
-import br.jus.trf2.assijus.system.api.IAssijusSystem.DocListGetResponse;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem.DocListGetResponse;
 
-public class AssijusServlet extends SwaggerServlet {
+public class Enfas Sem PapelServlet extends SwaggerServlet {
 	private static final long serialVersionUID = 1756711359239182178L;
 
 	@Override
@@ -26,9 +26,9 @@ public class AssijusServlet extends SwaggerServlet {
 
 		SwaggerUtils.setCache(new MemCacheRedis());
 
-		super.setAPI(IAssijus.class);
+		super.setAPI(IEnfas Sem Papel.class);
 
-		super.setActionPackage("br.jus.trf2.assijus");
+		super.setActionPackage("br.jus.trf2.enfassigner");
 
 		addDependency(new SwaggerServletDependency("webservice", "blucservice", false) {
 
@@ -83,7 +83,7 @@ public class AssijusServlet extends SwaggerServlet {
 
 	@Override
 	public String getService() {
-		return "assijus";
+		return "enfassigner";
 	}
 
 }

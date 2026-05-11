@@ -1,11 +1,11 @@
-# Assijus
+# Enfas Sem Papel
 
-Assijus é um site que produz assinaturas digitais no padrão da ICP-Brasil (AD-RB) para diversos sistemas conectados simultaneamente. É compatível apenas com o navegador Chrome, através da instalação de uma Chrome Extension.
+Enfas Sem Papel é um site que produz assinaturas digitais no padrão da ICP-Brasil (AD-RB) para diversos sistemas conectados simultaneamente. É compatível apenas com o navegador Chrome, através da instalação de uma Chrome Extension.
 
 ![captura_de_tela_051216_120220_pm](https://cloud.githubusercontent.com/assets/4137623/16231009/914fa6d2-379a-11e6-8e70-937ef7fa94f1.jpg)
 
-## Veja o Assijus funcionando
-[![Apresentação do Assijus](https://img.youtube.com/vi/5qRObgaNG-E/0.jpg)](https://www.youtube.com/watch?v=5qRObgaNG-E)
+## Veja o Enfas Sem Papel funcionando
+[![Apresentação do Enfas Sem Papel](https://img.youtube.com/vi/5qRObgaNG-E/0.jpg)](https://www.youtube.com/watch?v=5qRObgaNG-E)
 
 ## Integrando com um novo sistema
 Para incluir um novo sistema, é necessário apenas que ele seja capaz de responder a 4 métodos REST:
@@ -17,18 +17,18 @@ Para incluir um novo sistema, é necessário apenas que ele seja capaz de respon
 
 ## Arquitetura
 
-Completamente baseado em micro-serviços, o Assijus é composto dos seguintes componentes:
-- Site do Assijus: desenvolvido em AngularJS e Java.
-- Assijus.exe: um assinador REST que roda em http://localhost:8612 e foi desenvolvido em .NET
+Completamente baseado em micro-serviços, o Enfas Sem Papel é composto dos seguintes componentes:
+- Site do Enfas Sem Papel: desenvolvido em AngularJS e Java.
+- Enfas Sem Papel.exe: um assinador REST que roda em http://localhost:8612 e foi desenvolvido em .NET
 - BluCService: Servidor REST do BlueCrystalSign, serviço que auxilia na criação do pacote assinável no padrão da ICP-Brasil, além de produzir o envelope e validar assinaturas.
 - Sistemas integrados: qualquer sistema que implemente os 4 métodos REST descritos acima
 
 ## Ambiente
 
-Para executar o Assijus, é necessário que algumas propriedades sejam definidas.
+Para executar o Enfas Sem Papel, é necessário que algumas propriedades sejam definidas.
 
-Por exemplo, se estivermos operando com as 3 integrações abaixo, devemos configurar a propriedade assijus.systems para indicar o nome de cada sistema provedor de documentos e depois especificar em nome_do_sistema.url a localização do respectivo webservice:
-- assijus.systems=sigadocsigner,apolosigner,textowebsigner
+Por exemplo, se estivermos operando com as 3 integrações abaixo, devemos configurar a propriedade enfassigner.systems para indicar o nome de cada sistema provedor de documentos e depois especificar em nome_do_sistema.url a localização do respectivo webservice:
+- enfassigner.systems=sigadocsigner,apolosigner,textowebsigner
 - sigadocsigner.url=http://macmini.local/sigaex/public/app/assinador
 - apolosigner.url=http://apolosigner:8080/apolosigner/api/v1
 - textowebsigner.url=http://textoweb.jfrj.jus.br:8080/textowebsigner/api/v1
@@ -36,14 +36,14 @@ Por exemplo, se estivermos operando com as 3 integrações abaixo, devemos confi
 Além disso, precisamos indicar onde está o serviço BluCService:
 - blucservice.url=http://blucservice:8080/blucservice/api/v1
 
-Quando se trata de um servidor que não é de produção, precisamos informar onde fica a produção para que ele consiga recuperar a assinatura que foi enviada pelo assijus.exe
-- assijus.keyvalue.url=http://assijus.jfrj.jus.br/assijus/api/v1
-- assijus.keyvalue.password=375258df-d2fe-46c1-a976-61102546d451
+Quando se trata de um servidor que não é de produção, precisamos informar onde fica a produção para que ele consiga recuperar a assinatura que foi enviada pelo enfassigner.exe
+- enfassigner.keyvalue.url=http://enfassigner.jfrj.jus.br/enfassigner/api/v1
+- enfassigner.keyvalue.password=375258df-d2fe-46c1-a976-61102546d451
 
 ## Docker
 
-Para iniciar com o Docker, gere o assijus.war usando ```mvn clean install``` e depois execute algo parecido com:
+Para iniciar com o Docker, gere o enfassigner.war usando ```mvn clean install``` e depois execute algo parecido com:
 
 ```
-docker run -d -p 5001:8080 --name assijus --read-only -v /tmp/jetty -v /run/jetty -v /Users/user/warpath:/var/lib/jetty/webapps -e "PROP_BLUCSERVICE_URL=http://blucservice:8080/blucservice/api/v1" -e "PROP_APOLOSIGNER_URL=http://apolosigner:8080/apolosigner/api/v1" -e "PROP_SIGADOCSIGNER_URL=http://macmini.local/sigaex/public/app/assinador-externo" --link blucservice --link apolosigner jetty
+docker run -d -p 5001:8080 --name enfassigner --read-only -v /tmp/jetty -v /run/jetty -v /Users/user/warpath:/var/lib/jetty/webapps -e "PROP_BLUCSERVICE_URL=http://blucservice:8080/blucservice/api/v1" -e "PROP_APOLOSIGNER_URL=http://apolosigner:8080/apolosigner/api/v1" -e "PROP_SIGADOCSIGNER_URL=http://macmini.local/sigaex/public/app/assinador-externo" --link blucservice --link apolosigner jetty
 ```

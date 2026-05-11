@@ -1,8 +1,8 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
-import br.jus.trf2.assijus.IAssijus.IStorePost;
-import br.jus.trf2.assijus.IAssijus.StorePostRequest;
-import br.jus.trf2.assijus.IAssijus.StorePostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.IStorePost;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.StorePostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.StorePostResponse;
 
 import com.crivano.swaggerservlet.SwaggerUtils;
 

@@ -2,11 +2,11 @@
 
 info:
   version: "1.0.0"
-  title: Assijus
+  title: Enfas Sem Papel
   description: Micro-serviço para listar documentos, obter o hash, salvar assinaturas e visualizar PDFs de múltiplos sistemas simultaneamente
 
-# host: assijus.jfrj.jus.br
-basePath: /assijus/api/v1
+# host: enfassigner.jfrj.jus.br
+basePath: /enfassigner/api/v1
 schemes: [http,https]
 consumes: [application/json]
 produces: [application/json]

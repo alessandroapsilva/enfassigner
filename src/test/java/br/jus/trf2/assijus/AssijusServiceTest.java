@@ -1,26 +1,26 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import org.json.JSONException;
 
-import br.jus.trf2.assijus.IAssijus.AuthPostRequest;
-import br.jus.trf2.assijus.IAssijus.AuthPostResponse;
-import br.jus.trf2.assijus.IAssijus.HashPostRequest;
-import br.jus.trf2.assijus.IAssijus.HashPostResponse;
-import br.jus.trf2.assijus.IAssijus.ListPostRequest;
-import br.jus.trf2.assijus.IAssijus.ListPostResponse;
-import br.jus.trf2.assijus.IAssijus.SavePostRequest;
-import br.jus.trf2.assijus.IAssijus.SavePostResponse;
-import br.jus.trf2.assijus.IAssijus.StorePostRequest;
-import br.jus.trf2.assijus.IAssijus.StorePostResponse;
-import br.jus.trf2.assijus.IAssijus.TokenPostRequest;
-import br.jus.trf2.assijus.IAssijus.TokenPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.AuthPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.AuthPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.HashPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.HashPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ListPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ListPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.SavePostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.SavePostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.StorePostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.StorePostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.TokenPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.TokenPostResponse;
 
 import com.crivano.swaggerservlet.HTTPMockFromJSON;
 import com.crivano.swaggerservlet.SwaggerCall;
 import com.crivano.swaggerservlet.SwaggerTestSupport;
 import com.crivano.swaggerservlet.SwaggerUtils;
 
-public class AssijusServiceTest extends SwaggerTestSupport {
+public class Enfas Sem PapelServiceTest extends SwaggerTestSupport {
 
 	// Token
 	String time = "2016-03-16T19:13:36.428-03:00";
@@ -57,17 +57,17 @@ public class AssijusServiceTest extends SwaggerTestSupport {
 		http.add("http://localhost:8080/testesigner/api/v1", this.getClass()
 				.getResourceAsStream("testesigner.mock.json"));
 		SwaggerCall.setHttp(http);
-		SwaggerUtils.setProperty("assijus.systems", "testesigner");
+		SwaggerUtils.setProperty("enfassigner.systems", "testesigner");
 	}
 
 	@Override
 	protected Class getAPI() {
-		return IAssijus.class;
+		return IEnfas Sem Papel.class;
 	}
 
 	@Override
 	protected String getPackage() {
-		return "br.jus.trf2.assijus";
+		return "br.jus.trf2.enfassigner";
 	}
 
 	public void testToken_Simple_Success() throws JSONException {

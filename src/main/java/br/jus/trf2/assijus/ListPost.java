@@ -1,4 +1,4 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,14 +9,14 @@ import java.util.concurrent.Future;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import br.jus.trf2.assijus.IAssijus.Document;
-import br.jus.trf2.assijus.IAssijus.IListPost;
-import br.jus.trf2.assijus.IAssijus.ListPostRequest;
-import br.jus.trf2.assijus.IAssijus.ListPostResponse;
-import br.jus.trf2.assijus.IAssijus.ListStatus;
-import br.jus.trf2.assijus.system.api.IAssijusSystem;
-import br.jus.trf2.assijus.system.api.IAssijusSystem.DocListGetRequest;
-import br.jus.trf2.assijus.system.api.IAssijusSystem.DocListGetResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.Document;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.IListPost;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ListPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ListPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ListStatus;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem.DocListGetRequest;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem.DocListGetResponse;
 
 import com.crivano.swaggerservlet.DefaultHTTP;
 import com.crivano.swaggerservlet.SwaggerAsyncResponse;
@@ -36,7 +36,7 @@ public class ListPost implements IListPost {
 		String cpf = Utils.assertValidAuthKey(authkey, Utils.getUrlBluCServer());
 
 		resp.list = new ArrayList<>();
-		resp.status = new ArrayList<IAssijus.ListStatus>();
+		resp.status = new ArrayList<IEnfas Sem Papel.ListStatus>();
 
 		if (listkey != null) {
 			// Read list from cache
@@ -85,7 +85,7 @@ public class ListPost implements IListPost {
 						ls.stacktrace = SwaggerUtils.stackAsString(ex);
 					}
 					if (o != null && o.list != null) {
-						for (IAssijusSystem.Document d : o.list) {
+						for (IEnfas Sem PapelSystem.Document d : o.list) {
 							Document doc = new Document();
 							doc.code = d.code;
 							doc.descr = d.descr;

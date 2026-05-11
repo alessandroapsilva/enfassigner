@@ -1,10 +1,10 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import org.json.JSONObject;
 
-import br.jus.trf2.assijus.IAssijus.AuthPostRequest;
-import br.jus.trf2.assijus.IAssijus.AuthPostResponse;
-import br.jus.trf2.assijus.IAssijus.IAuthPost;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.AuthPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.AuthPostResponse;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.IAuthPost;
 
 import com.crivano.blucservice.api.IBlueCrystal.ValidatePostResponse;
 import com.crivano.swaggerservlet.PresentableException;
@@ -54,7 +54,7 @@ public class AuthPost implements IAuthPost {
 		}
 
 		throw new PresentableException(
-				"Não foi possível realizar a autenticação. Por favor, lance novamente o aplicativo Assijus.Exe. Se o problema persistir, tente reiniciar o computador");
+				"Não foi possível realizar a autenticação. Por favor, lance novamente o aplicativo Enfas Sem Papel.Exe. Se o problema persistir, tente reiniciar o computador");
 	}
 
 	@Override

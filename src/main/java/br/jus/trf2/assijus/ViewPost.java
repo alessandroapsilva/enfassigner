@@ -1,9 +1,9 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
-import br.jus.trf2.assijus.IAssijus.IViewPost;
-import br.jus.trf2.assijus.IAssijus.ViewPostRequest;
-import br.jus.trf2.assijus.IAssijus.ViewPostResponse;
-import br.jus.trf2.assijus.system.api.IAssijusSystem;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.IViewPost;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ViewPostRequest;
+import br.jus.trf2.enfassigner.IEnfas Sem Papel.ViewPostResponse;
+import br.jus.trf2.enfassigner.system.api.IEnfas Sem PapelSystem;
 
 import com.crivano.swaggerservlet.PresentableException;
 import com.crivano.swaggerservlet.SwaggerCall;
@@ -23,11 +23,11 @@ public class ViewPost implements IViewPost {
 		String urlView = Utils.getUrl(system) + "/doc/" + id + "/pdf";
 
 		// Call document repository hash webservice
-		IAssijusSystem.DocIdPdfGetRequest q = new IAssijusSystem.DocIdPdfGetRequest();
+		IEnfas Sem PapelSystem.DocIdPdfGetRequest q = new IEnfas Sem PapelSystem.DocIdPdfGetRequest();
 		q.id = id;
 		q.cpf = cpf;
-		IAssijusSystem.DocIdPdfGetResponse s = SwaggerCall.call(system + "-get", password, "GET", urlView, q,
-				IAssijusSystem.DocIdPdfGetResponse.class);
+		IEnfas Sem PapelSystem.DocIdPdfGetResponse s = SwaggerCall.call(system + "-get", password, "GET", urlView, q,
+				IEnfas Sem PapelSystem.DocIdPdfGetResponse.class);
 
 		if (s.secret != null) {
 			if (!Utils.makeSecret(s.secret).equals(req.secret))

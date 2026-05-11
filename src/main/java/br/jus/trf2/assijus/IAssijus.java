@@ -1,4 +1,4 @@
-package br.jus.trf2.assijus;
+package br.jus.trf2.enfassigner;
 
 import java.util.Date;
 import java.util.List;
@@ -8,7 +8,7 @@ import com.crivano.swaggerservlet.ISwaggerModel;
 import com.crivano.swaggerservlet.ISwaggerRequest;
 import com.crivano.swaggerservlet.ISwaggerResponse;
 
-public interface IAssijus {
+public interface IEnfas Sem Papel {
 	public class Document implements ISwaggerModel {
 		public String system;
 		public String id;
